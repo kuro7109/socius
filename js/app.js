@@ -77,7 +77,7 @@ const nameAvRaw = (n, s=44) => avSVG(avIdx(n), s);
 const nameAv = (n, s=44) => n===S.name ? avSVG(S.avatar,s) : `<button class="avbtn" data-user="${esc(n)}" aria-label="View ${esc(n)}'s profile">${avSVG(avIdx(n), s)}</button>`;
 
 const KEY='socius-demo-v2';
-const DEFAULTS = { signedIn:false, firstDayDone:false, name:'Aarav Sharma', handle:'aarav.reads', age:'23', city:'Bengaluru', joined:'July 2040',
+const DEFAULTS = { signedIn:false, firstDayDone:false, name:'Aarav Sharma', handle:'aarav.reads', age:'23', city:'Bengaluru', joined:'July 2026',
   avatar:0, interests:['Books','Running','Startups'], extra:[], invited:['Kabir Sethi','Riya Menon','Farhan Ali'],
   goal:20, safety:'Kabir Sethi', gems:540, xp:340, level:2, todayMin:12, done:['l1a','l1b','l1c'], reached:[], following:['Kabir Sethi','Riya Menon','Ananya Desai','Farhan Ali','Sneha Iyer','Meher Kaur','Aditya Rao','Tanvi Joshi','Vikram Shetty'], guide:[], rsvp:false };
 let S = load();
@@ -85,9 +85,9 @@ function load(){ try{ const r=localStorage.getItem(KEY); if(r) return Object.ass
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 const has=(arr,v)=>S[arr].includes(v); const toggle=(arr,v)=>{ S[arr]=has(arr,v)?S[arr].filter(x=>x!==v):S[arr].concat(v); };
 const first = n => n.split(' ')[0];
-const ui = {page:'home', board:'week', prog:'week', feel:'All', ftab:'following', ob:0, nudge:true, clanView:'mine', memberQ:''};
+const ui = {page:'home', board:'week', prog:'week', feel:'All', ftab:'following', ob:0, nudge:false, clanView:'mine', memberQ:''};
 
-const AGENT_INTERESTS=['Books','Running','Startups'];
+const STARTER_INTERESTS=['Books','Running','Startups'];
 const INTERESTS=['Books','Running','Startups','Design','Music','Chess','Cooking','Cricket','Sketching','Board games','Films','Volunteering'];
 const FRIENDS=[
   ['Kabir Sethi','Moved cities for his first job','4 months ago','College'],['Riya Menon','Got through a rough first review at work','2 months ago','School'],
@@ -166,17 +166,18 @@ function renderLand(){
     ['It\'s Sunday evening, and you\'ve scrolled further than you meant to.','moon']];
   const FI={chat:'<path d="M4 5h16v11H8l-4 4z"/>',group:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.3-5.5 6-5.5s5.2 2 6 5.5M15 15c2.6 0 4.6 1.6 5.5 4.5"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
   const STEPS=[
-    ['Milo spots the quiet.','Tell Milo how your week went, or let your AI agent flag the signs, like late nights and cancelled plans. Milo only ever sees patterns, never what you write.'],
+    ['You tell Milo how your week went.','Open Milo whenever a week feels heavy. He listens first. He only knows what you tell him, and never reads your other chats or apps.'],
     ['Milo picks someone who\'s been there.','An old friend who has been through the same thing comes first. Then new people who get it. You both say yes before anything is sent.'],
     ['You say hi, then keep showing up.','Milo gives you the first line and a small favour to ask. A chat becomes a call, a call becomes a coffee. Tiny daily goals and city clans keep it going, and you level up only when a real person replies.']];
   const FAQ=[
     ['What if they never reply?','Rejection hurts most when you\'re already lonely, so nobody is introduced unless both of you say yes first, and a "no" is never shown. Milo gives you the opener and a small favour to ask, so replying is easy. And people are gladder to hear from you than you think.'],
-    ['Is Milo reading my messages?','No. Milo only sees patterns like late nights and cancelled plans, never what you write. You can delete your data any time.'],
+    ['Is Milo reading my messages?','No. Milo only knows what you tell him in his own chat. He never reads your WhatsApp, Instagram or any other app, and you can delete your data any time.'],
     ['What will people see about me?','Only what you choose to share. Your weekly mood report is private, and clans are built around what you like to do, not how your week went.'],
+    ['How do you find my old friends?','You invite them with a WhatsApp link, and friends who add the same college, school or hostel to their profile show up too. Nobody is told you joined, and nothing is sent until you both say yes.'],
     ['Is this dating?','No. Socius is for friends, 18 and over. There is no swiping, and nobody is rated.'],
     ['Won\'t Milo become one more AI to lean on?','No. AI comfort fades by morning, so Milo is a bridge, not a companion: short replies, each ending with a starter for a real person. Gems and XP come only when a human replies.'],
-    ['Why not just use WhatsApp?','WhatsApp keeps your contacts. It never tells you who to reach out to, when, or what to say. Milo does all three.'],
-    ['What if I\'m really struggling?','If Milo sees signs of a crisis, someone you chose in advance gets a gentle heads-up. Socius is not therapy and not an emergency service.'],
+    ['Why not just use WhatsApp?','WhatsApp keeps your contacts. It never tells you which old friend has been through the same thing, or what to say first. Milo does both, and you invite friends with a WhatsApp link.'],
+    ['What if I\'m really struggling?','If you tell Milo you\'re not safe, he shares free helplines right away (Tele-MANAS 14416, or 112 in an emergency) and reminds you of the person you chose to lean on. Socius is not therapy and not an emergency service.'],
     ['Isn\'t this profiting from loneliness?','You never pay to connect, and there are no ads. Colleges and companies pay for seats, because young people now spend about 35 minutes a day with friends, down from an hour, and isolated students and staff burn out. The optional coach is the only paid extra.'],
     ['How will you know it\'s working?','We count one thing above all: moments each week when a feeling reaches a real person and gets a reply within 48 hours. We also agreed in advance when to stop: if fewer than 1 in 4 intros are accepted, or loneliness scores don\'t drop.']];
   const STORIES=[
@@ -212,8 +213,8 @@ function renderLand(){
     <section id="how" class="howv" aria-labelledby="howH">
       <div class="sec-intro"><h2 id="howH" class="h2">From a quiet week to Sunday breakfast</h2></div>
       <ol class="how-steps">${STEPS.map(([t,d],i)=>`<li><span class="hs-n">${i+1}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>
-      <p class="how-close">Your AI will always be there. <b>Milo makes sure your people are too.</b></p>
-      <button class="link" data-jumpto="questions">Wondering what Milo can see? Read this ↓</button>
+      <p class="how-close">An AI chatbot is always awake at 2 a.m. <b>Milo makes sure your people are there too.</b></p>
+      <button class="link" data-jumpto="questions">Wondering what Milo knows about you? Read this ↓</button>
     </section>
 
     <section id="game" class="gamebox" aria-labelledby="gameH">
@@ -251,7 +252,7 @@ function renderLand(){
       <div><b>App</b><ul><li><button class="link" data-app="ios">Download for iPhone</button></li><li><button class="link" data-app="android">Download for Android</button></li></ul></div>
       <div><b>Socials</b><ul><li>Instagram · @socius.app</li><li>LinkedIn · Socius</li><li>X · @sociusapp</li><li>YouTube · Socius with Milo</li></ul></div>
       <div><b>Say hello</b><ul><li>hello@socius.app</li><li>Bringing Socius to your campus or company? partners@socius.app</li></ul></div>
-      <p class="small muted" style="grid-column:1/-1">Prototype for a product-design challenge. Handles, people, clans and numbers are examples.</p>
+      <p class="small muted" style="grid-column:1/-1">Prototype (2026). Handles, people, clans and numbers are examples.</p>
     </footer>
   </div>`;
   const tb=$('#v-land .topbar'); if(tb){ const on=()=>tb.classList.toggle('scrolled',window.scrollY>8); window.addEventListener('scroll',on,{passive:true}); on(); }
@@ -270,7 +271,7 @@ function renderLogin(){
     <div class="field"><label for="pw" class="small" style="font-weight:700">Password</label><input id="pw" type="password" value="prototype"></div>
     <label class="row small" style="gap:8px"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
     <button class="btn gold" type="submit">Log in</button>
-    <button class="btn line" type="button" id="agentLogin">Continue with your AI agent</button>
+    <button class="btn line" type="button" id="agentLogin">Continue with Google</button>
     <button class="small muted" type="button" id="backLand">Back to the website</button>
   </form></div>`;
   const go=()=>{ S.signedIn=$('#remember').checked; save(); ui.ob=0; renderOb(); view('ob'); hist({v:'ob',ob:0}); };
@@ -285,14 +286,17 @@ function renderOb(){
     const all=S.interests.concat(S.extra);
     body=`<div class="say">${auri(72,'curious')}<div class="b">Let's get to know you a little!</div></div>
       <div><span class="eyebrow">Step 1 of 4</span><h1 style="font-size:30px;margin-top:6px">What are you into?</h1>
-      <p class="muted" style="margin-top:6px">Your agent filled these in. Add more if you like.</p></div>
+      <p class="muted" style="margin-top:6px">Pick a few. Milo uses them to suggest clans and people who like the same things.</p></div>
       <div class="chips">${INTERESTS.map(c=>`<button class="chip" aria-pressed="${all.includes(c)}" data-int="${c}">${c}</button>`).join('')}</div>`;
     ok=all.length>0; if(!ok) cta='Pick at least one';
   } else if(s===1){
-    body=`<div class="say">${auri(72,'excited')}<div class="b">I sniffed out a few familiar faces!</div></div>
-      <div><span class="eyebrow">Step 2 of 4</span><h1 style="font-size:30px;margin-top:6px">Let's visit some older memories</h1>
-      <p class="muted" style="margin-top:6px">Old friends who've walked your road. We connect you only if they say yes.</p></div>
-      <div class="card">${FRIENDS.slice(0,6).map(f=>`<div class="li"><div class="row" style="min-width:0">${nameAv(f[0],42)}<div><b>${f[0]}</b><div class="small muted">${f[1]} · last talked ${f[2]}</div></div></div>
+    const inv=`Hey! I just joined Socius, an app for staying close to old friends after moving cities. Join me so we can catch up: socius-ecru.vercel.app`;
+    body=`<div class="say">${auri(72,'excited')}<div class="b">Let's bring your old friends along!</div></div>
+      <div><span class="eyebrow">Step 2 of 4</span><h1 style="font-size:30px;margin-top:6px">Bring your old friends</h1>
+      <p class="muted" style="margin-top:6px">Send your invite link on WhatsApp. Friends from your college, school or hostel who are already here show up below. We connect you only if you both say yes.</p></div>
+      <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn gold" id="obWa" href="https://wa.me/?text=${encodeURIComponent(inv)}" target="_blank" rel="noopener">Invite on WhatsApp</a><button class="btn line" id="obCopy" type="button">Copy invite link</button></div>
+      <div><b style="font-size:17px">Already on Socius</b><p class="small muted" style="margin-top:2px">They added the same college, school or hostel to their profile.</p></div>
+      <div class="card">${FRIENDS.slice(0,6).map(f=>`<div class="li"><div class="row" style="min-width:0">${nameAv(f[0],42)}<div><b>${f[0]}</b><div class="small muted">${f[1]} · from ${f[3].toLowerCase()}</div></div></div>
         <button class="toggle" role="switch" aria-checked="${has('invited',f[0])}" aria-label="Reconnect with ${f[0]}" data-inv="${esc(f[0])}"></button></div>`).join('')}</div>`;
   } else if(s===2){
     const all=S.interests.concat(S.extra).map(x=>x.toLowerCase());
@@ -309,7 +313,7 @@ function renderOb(){
       <div><span class="eyebrow">Step 4 of 4</span><h1 style="font-size:30px;margin-top:6px">Set your daily energy</h1>
       <p class="muted" style="margin-top:6px">Minutes a day for your people. Each chat uses a little.</p></div>
       <div class="goal">${G.map(([m,t,d])=>`<button aria-pressed="${S.goal===m}" data-goal="${m}"><b>${m} min/day</b><span style="font-weight:700">${t}</span><span class="small muted">${d}</span></button>`).join('')}</div>
-      <div class="plainsec"><b>One person who's always got your back</b><p class="small muted" style="margin-top:4px">If you go quiet for a long while, we'll check in with you first, then gently let them know.</p>
+      <div class="plainsec"><b>One person who's always got your back</b><p class="small muted" style="margin-top:4px">If you ever tell Milo you're not safe, he'll share free helplines and remind you that they're there for you.</p>
         <div class="chips" style="margin-top:10px">${S.invited.concat(['Mom']).map(n=>`<button class="chip" aria-pressed="${S.safety===n}" data-safe="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
     cta='Take me to Socius';
   }
@@ -325,6 +329,8 @@ function renderOb(){
   el.querySelectorAll('[data-int]').forEach(c=>c.onclick=()=>{ const k=c.dataset.int; if(S.interests.includes(k)) S.interests=S.interests.filter(x=>x!==k); else if(S.extra.includes(k)) S.extra=S.extra.filter(x=>x!==k); else S.extra.push(k); renderOb(); });
   el.querySelectorAll('[data-oclan]').forEach(b=>b.onclick=()=>{ const n=b.dataset.oclan; if(S.clanChosen&&S.clan&&S.clan.name===n){ S.clan=null; S.clanChosen=false; S.guide=S.guide.filter(g=>g!=='clan'); } else { S.clan={name:n,custom:false}; S.clanChosen=true; MY_CLAN=n; if(!S.guide.includes('clan')) S.guide.push('clan'); } save(); renderOb(); });
   el.querySelectorAll('[data-inv]').forEach(t=>t.onclick=()=>{ toggle('invited',t.dataset.inv); t.setAttribute('aria-checked',has('invited',t.dataset.inv)); });
+  const oc=$('#obCopy'); if(oc) oc.onclick=()=>{ try{ const w=navigator.clipboard&&navigator.clipboard.writeText('socius-ecru.vercel.app'); if(w&&w.catch) w.catch(()=>{}); }catch(e){} toast('Invite link copied'); };
+  const ow=$('#obWa'); if(ow) ow.addEventListener('click',()=>toast('Opening WhatsApp…'));
   el.querySelectorAll('[data-goal]').forEach(c=>c.onclick=()=>{ S.goal=+c.dataset.goal; renderOb(); });
   el.querySelectorAll('[data-safe]').forEach(c=>c.onclick=()=>{ S.safety=c.dataset.safe; renderOb(); });
 }
@@ -377,7 +383,7 @@ function askUnfollow(n){ const fn=first(n);
 function userInfo(n){ const f=FRIENDS.find(x=>x[0]===n), p=PEOPLE.find(x=>x[0]===n), mem=(typeof MEMBERS!=='undefined'?MEMBERS:[]).find(x=>x[0]===n);
   const h=avIdx(n); return { handle:n.toLowerCase().replace(/[^a-z ]/g,'').trim().replace(/ +/g,'.'), id:'SC-'+String(1000+(h*37)%9000), 
     sub: f ? `Old friend from ${f[3]} · ${f[1]}` : p ? `${p[1]} clan` : mem ? `${MY_CLAN} clan` : 'Socius member',
-    level: 1+(h%5), joined: ['March','April','May','June','July'][h%5]+' 2040', interests: [INTERESTS[h%12],INTERESTS[(h+5)%12]] }; }
+    level: 1+(h%5), joined: ['March','April','May','June','July'][h%5]+' 2026', interests: [INTERESTS[h%12],INTERESTS[(h+5)%12]] }; }
 function userStats(n){ const h=avIdx(n); return {following: 12+(h%40), followers: 18+(h%55)}; }
 function openUser(n){
   if(n===S.name){ go('profile'); return; }
@@ -811,7 +817,7 @@ function markGuide(k){ if(!S.guide.includes(k)){ S.guide.push(k); save(); } }
 
 function ring(done,total){ const r=34,C=2*Math.PI*r,p=Math.min(done/total,1);
   return `<svg class="ring" viewBox="0 0 88 88" role="img" aria-label="${done} of ${total} minutes today"><circle cx="44" cy="44" r="${r}" fill="none" stroke="#E6E9F2" stroke-width="10"/><circle cx="44" cy="44" r="${r}" fill="none" stroke="#1FA971" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 44 44)"/><text x="44" y="44" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="20" fill="#1B1F3B">${done}</text><text x="44" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5D6382">of ${total} min</text></svg>`; }
-function friendCards(){ return FRIENDS.map(f=>`<div class="card friend"><div class="row">${nameAv(f[0],42)}<div><b>${first(f[0])}</b><div class="small muted">${f[2]}</div></div></div>
+function friendCards(){ return FRIENDS.map(f=>`<div class="card friend"><div class="row">${nameAv(f[0],42)}<div><b>${first(f[0])}</b><div class="small muted">From ${f[3].toLowerCase()}</div></div></div>
   <span class="tag leaf" style="align-self:flex-start">Been there</span><p class="been">${f[1]}</p>
   <button class="btn sm ${has('reached',f[0])?'ghost':''}" data-reach="${esc(f[0])}">${has('reached',f[0])?'Waiting for a yes':'Say hi'}</button></div>`).join(''); }
 function levelCard(){ const lv=LEVELS[S.level-1]; const next=lv.tasks.find(t=>!has('done',t[0]));
@@ -895,9 +901,9 @@ function pageHome(){
   <section class="fetch" aria-labelledby="fetchH">
     <div class="fetch-head">
       <div class="fh-text">
-        <span class="eyebrow fh-eye">${ui.nudge?'Milo noticed a heavy week':'Fetched by Milo'}</span>
+        <span class="eyebrow fh-eye">Picked by Milo</span>
         <h1 id="fetchH">Old friends who've been there</h1>
-        <p class="fh-lead">${ui.nudge?'Late nights and a cancelled plan this week. ':''}These friends went through the same thing you're facing now. Pick one and say hi.</p>
+        <p class="fh-lead">Friends from your college, school and hostel who went through a move or a first job like yours. Pick one and say hi.</p>
       </div>
     </div>
     ${(()=>{ const f=FRIENDS[0], sent=has('reached',f[0]); return `<div class="feature">
@@ -940,8 +946,6 @@ function pageHome(){
   const wx=$('#wlX'); if(wx) wx.onclick=()=>{ S.welcomeHidden=true; save(); pageHome(); toast('Closed. Milo is still here: tap him at the bottom right anytime.'); };
   $('#rsvpBtn').onclick=()=>{ if(S.rsvp){ modal(`${auri(100,'sad')}<h2>Can't make it after all?</h2><p class="muted">No worries. We'll free up your spot for someone on the waitlist.</p><div class="row" style="width:100%"><button class="btn line" style="flex:1" id="no">Keep my spot</button><button class="btn" style="flex:1;background:var(--coral);color:#fff" id="yes">Cancel RSVP</button></div>`,(m,c)=>{ $('#no',m).onclick=c; $('#yes',m).onclick=()=>{ c(); S.rsvp=false; save(); pageHome(); toast('RSVP cancelled.'); }; },'mc'); return; }
     S.rsvp=true; S.gems+=20; save(); pageHome(); chrome(); modal(`${auri(150,'jump','pop')}<span class="eyebrow">You're on the list!</span><h2>See you on 1st Dec, ${esc(first(S.name))}!</h2><p class="muted">Bring a short description of the one product you loved the most. Milo will remind you the day before. +20 gems for showing up for your clan.</p><button class="btn gold" id="ok">Yay!</button>`,(m,c)=>{ $('#ok',m).onclick=c; },'mc'); };
-  setTimeout(maybeFeel,700);
-  const n=$('#nudgeNo'); if(n) n.onclick=()=>{ ui.nudge=false; pageHome(); toast("No worries. Milo will check in later."); };
   $('#playNext').onclick=playNext;
   $('#page').querySelectorAll('[data-vid]').forEach(a=>a.addEventListener('click',()=>{ markGuide('read'); }));
 }
@@ -1032,7 +1036,7 @@ function questRender(){ step=0; mine=0; tTyping=false; tPending=false; if(!$('#c
       <form class="composer" id="comp"><input id="cin" autocomplete="off" placeholder="Say hi to Ananya…" aria-label="Message"><button class="btn sm" type="submit">Send</button></form>
       <button class="btn line finish" id="endChat">Finish chat</button></div>
     <div class="tintcard" style="display:flex;flex-direction:column;gap:10px"><div class="row">${ICO.idea}<span class="eyebrow">Ideas for you</span></div>
-      <div class="opts" role="group" aria-label="Agent options"><button class="opt" data-opt="start" aria-pressed="true">Starters</button><button class="opt" data-opt="common" aria-pressed="false">In common</button><button class="opt" data-opt="brief" aria-pressed="false">Event brief</button><button class="opt" data-opt="practice" aria-pressed="false">Practice run</button></div>
+      <div class="opts" role="group" aria-label="Ideas for this chat"><button class="opt" data-opt="start" aria-pressed="true">Starters</button><button class="opt" data-opt="common" aria-pressed="false">In common</button><button class="opt" data-opt="brief" aria-pressed="false">Event brief</button><button class="opt" data-opt="practice" aria-pressed="false">Practice run</button></div>
       <div class="suggest" id="help"></div><p class="small muted">Just ideas. You always write and send the message yourself.</p></div></div>`;
   them(); help('start'); markGuide('play');
   setTimeout(()=>{ $('#cin')&&$('#cin').focus({preventScroll:true}); },200); buzz(15); toast('Quest started! Say hi to Ananya.');
@@ -1068,7 +1072,7 @@ function endChat(){ const xp=mine?40:10;
 function reachOut(name){
   const f=FRIENDS.find(x=>x[0]===name)||[name,'An old friend','a while ago'], fn=first(name);
   const st=[`Hey ${fn}! I just moved to Bengaluru for my first job and remembered you did the same. How did your first month go?`,`${fn}, something today reminded me of our college days. How have you been?`,`Hi ${fn}, it's been too long! Got 10 minutes for a call this week?`];
-  modal(`<div class="row">${nameAv(name,54)}<div><h2>${esc(name)}</h2><p class="small muted">${esc(f[1])} · last talked ${esc(f[2])}</p></div></div>
+  modal(`<div class="row">${nameAv(name,54)}<div><h2>${esc(name)}</h2><p class="small muted">${esc(f[1])} · from ${esc((f[3]||'your past').toLowerCase())}</p></div></div>
     <div class="tintcard small"><b>How this works:</b> ${esc(fn)} gets a gentle request first. If they say yes, your message goes through. If not, nobody is told. <b>Gems and XP come only when ${esc(fn)} replies.</b></div>
     <span class="eyebrow">A few ways to start</span><div class="suggest">${st.map((s,i)=>`<button data-st="${i}">${esc(s)}</button>`).join('')}</div>
     <label class="small muted" for="rm">Your message, in your own words</label>
@@ -1082,9 +1086,9 @@ function reachOut(name){
 }
 
 const MEMBERS=[
-  ['Ananya Desai','Host',6,'Since 2039'],['Meher Kaur','Host',5,'Since 2039'],['Nikhil Menon','',4,'Since March'],['Aarav Sharma','You',2,'Since July'],
+  ['Ananya Desai','Host',6,'Since 2025'],['Meher Kaur','Host',5,'Since 2025'],['Nikhil Menon','',4,'Since March'],['Aarav Sharma','You',2,'Since July'],
   ['Sana Qureshi','',4,'Since May'],['Rahul Verma','',3,'Since June'],['Isha Kapoor','New',1,'This week'],['Dev Malhotra','',3,'Since April'],
-  ['Kavya Rao','',2,'Since August'],['Omar Siddiqui','New',1,'This week'],['Lakshmi Nair','',5,'Since 2039'],['Yash Agarwal','',2,'Since September']];
+  ['Kavya Rao','',2,'Since August'],['Omar Siddiqui','New',1,'This week'],['Lakshmi Nair','',5,'Since 2025'],['Yash Agarwal','',2,'Since September']];
 const CLAN_INFO={'Koramangala Readers':['Books','Thursdays, 7 pm'],'Indiranagar Readers':['Books','Saturdays, 11 am'],'HSR Run Crew':['Running','Sundays, 6 am'],'BTM Startup Chai':['Startups','Fridays, 7 pm'],'Jayanagar Chess Collective':['Chess','Wednesdays, 8 pm'],'Cubbon Park Sketchers':['Sketching','Sundays, 9 am'],'Malleshwaram Music Room':['Music','Saturdays, 6 pm'],'Whitefield Design Circle':['Design','Tuesdays, 7 pm']};
 function clanChooser(){
   const mine=S.interests.concat(S.extra||[]);

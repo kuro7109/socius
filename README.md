@@ -2,7 +2,7 @@
 
 **Your AI listens. Your people should too.**
 
-Socius is a social game, guided by Milo the golden retriever, that turns your 2040 AI agent into a bridge back to real people. Milo matches you with someone who's been there, both say yes, and you get the first line. Quests, clans and levels make reaching out a habit; rewards only count when a human replies.
+Socius is a social game, guided by Milo the golden retriever, for young adults who moved cities and now tell an AI chatbot about their day instead of a friend. It turns that moment into a bridge back to real people. Milo matches you with someone who's been there, both say yes, and you get the first line. Quests, clans and levels make reaching out a habit; rewards only count when a human replies.
 
 ## Run it
 
@@ -41,7 +41,7 @@ socius/
 | Area | What it does |
 |---|---|
 | Landing page | Story, how it works, the six levels, FAQs, stories, short videos |
-| Onboarding | Interests, old friends, join a local clan, daily energy, safety contact |
+| Onboarding | Interests, invite old friends on WhatsApp, join a local clan, daily energy, safety contact |
 | Home | Milo's welcome, old friends who've been there, annual clan meetup |
 | Play | Six levels from *Say hello* to *Host* on one path, real-life quests |
 | Chats | Every conversation in one place, Milo as a guide bot, quest chats |
@@ -94,4 +94,4 @@ Plain HTML, CSS and JavaScript with no framework and no build step, plus Vercel 
 
 ## Note
 
-Prototype for a product-design challenge on 2040 personal AI agents. People, clans, stories, partners and numbers are illustrative.
+Prototype set in 2026. Milo is an AI chat guide (like the chatbots people already use), not an agent that watches your phone: he only knows what you tell him. People, clans, stories, partners and numbers are illustrative. `docs/Socius_two-pager.pdf` is the earlier write-up for a 2040 design challenge.
