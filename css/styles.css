@@ -1315,3 +1315,21 @@ body.page-chats .dockfab{display:none!important}
 .sbx .sbtip>b:first-child{display:block!important;font-size:15px!important;color:#FFD27A}
 .sbx .sbtip em{display:block!important;font-size:12.5px!important}
 .cnote.aifail{color:#B4561E;font-weight:700}
+
+/* Milo message helper (not a chat) */
+.milo-pane .mh{gap:16px}
+.mh-step{display:flex;gap:12px;align-items:flex-start;max-width:680px}
+.mh-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold-soft,#FDEBC8);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+.mh-chips{margin-top:8px;flex-wrap:wrap}
+.mh-fr{display:inline-flex;align-items:center;gap:6px}
+.mh-fr svg{border-radius:50%}
+.mh-form{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.mh-form input{flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.mh-out{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;max-width:680px}
+.mh-line{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:#FFF8EC;border:1px solid #F6E2BE}
+.mh-line p{margin:0;flex:1}
+.mh-q{margin:4px 0 4px 18px;display:flex;flex-direction:column;gap:4px}
+.mh-crisis{background:#FFF1C9;border:1.5px solid #F0D56A;border-radius:18px;padding:16px;max-width:680px}
+.mh-next{max-width:520px}
+@media (max-width:560px){ .mh-line{flex-direction:column;align-items:flex-start} .mh-form .btn{width:100%} }
+.mh-line p{font-family:'Nunito',system-ui,sans-serif;font-size:15.5px;line-height:1.45}

@@ -21,11 +21,8 @@ socius/
 ├── js/
 │   └── app.js          # App logic: router, landing page, onboarding, play, chats, clans, coach, learn
 ├── api/
-│   ├── milo.js         # Vercel function: Milo's OpenAI replies (key stays on the server)
-│   ├── history.js      # Milo's memory: load, save, clear (Supabase)
-│   └── _supabase.js    # Server-only Supabase helper
-├── supabase/
-│   └── schema.sql      # One table for Milo's memory, locked with row-level security
+│   └── milo.js         # Vercel function: Milo's message ideas (key stays on the server)
+├── evals/              # node evals/run-evals.js
 ├── assets/
 │   ├── fonts/          # Fredoka (wordmark), Nunito (interface), Lora (reading text)
 │   ├── milo/           # Milo mascot poses
@@ -44,7 +41,7 @@ socius/
 | Onboarding | Interests, invite old friends on WhatsApp, join a local clan, daily energy, safety contact |
 | Home | Milo's welcome, old friends who've been there, annual clan meetup |
 | Play | Six levels from *Say hello* to *Host* on one path, real-life quests |
-| Chats | Every conversation in one place, Milo as a guide bot, quest chats |
+| Chats | Every conversation in one place, Milo as a message helper (not a chat), quest chats |
 | Clans | Choose or create a local clan, events and RSVPs |
 | Progress | Private weekly mood report, wins and areas to grow |
 | Coach | Optional paid coaching, or free through a partnered college or company |
@@ -57,45 +54,36 @@ socius/
 - **Energy:** the minutes a day you choose to give your people.
 - Nobody is ever rated, and both people say yes before anyone messages.
 
-## Milo, the AI guide
+## Milo, the message helper
 
-Milo lives in **Chats** and always replies, in one of these ways (first available wins):
+Milo is **not a chatbot**. There is no chat to vent into. You tap what's going on (a rough day at work, a quiet weekend, missing home, good news…), Milo suggests a friend who has been through the same thing (you can pick someone else), and you can add one optional line. Milo returns **3 ways to start a message and 2 questions to ask**. "Use this" puts a line into your chat with that friend so you can edit it into your own words. Milo never sends anything.
 
-| Mode | When | Key stored where |
+Why: a chatbot that listens gives quick relief but takes time away from people (a balancing loop that feeds a reinforcing one). Milo works at the moment you would open a chatbot and hands it to a person instead.
+
+| Ideas come from | When | Key stored where |
 |---|---|---|
 | Socius server (OpenAI `gpt-4o-mini`) | Deployed on Vercel with `OPENAI_API_KEY` set | Vercel environment variables only |
 | Your own OpenAI key | A visitor adds one in Milo's **AI settings** | That visitor's browser only |
 | Claude | When the page runs inside claude.ai | Not needed |
-| Offline mode | No AI available | Not needed: a built-in listening engine |
+| Built-in ideas | No AI connected, or the AI answers in the wrong shape | Not needed |
 
-**How Milo replies.** Every mode follows the same rules:
-
-1. Reply to what the person just said, in the context of the whole chat. Never repeat a line.
-2. Reflect the feeling, validate it, ask one gentle question or offer one tiny comfort. 2 to 4 short sentences.
-3. Match the mood: soft for sad or lonely, calm for anxious, let them vent when angry, celebrate when happy.
-4. Never forceful: no "you should", no lectures, no "look on the bright side".
-5. Listen first. Only after a few messages may Milo offer one old friend who has been through the same thing, as an option. "No" is always fine.
-
-**Memory.** The conversation is kept in the browser and, if Supabase is set up, on the server too, so Milo remembers across visits. Visitors are identified only by a random device id. **New chat** clears it.
-
-**Safety:** messages about suicide, self-harm or danger never go to the AI. Milo answers right away with Tele-MANAS **14416** (free, 24/7 in India), **112**, and the user's safety contact.
+**Safety:** the optional line is checked for crisis words before any AI call. If it sounds unsafe, Milo skips the ideas and shows Tele-MANAS **14416** (free, 24/7 in India), **112**, and a one-tap message to the user's safety contact.
 
 ### Set up on Vercel
 
-1. **OpenAI:** Vercel → your project → **Settings → Environment Variables** → add `OPENAI_API_KEY`. Optional: `OPENAI_MODEL` (defaults to `gpt-4o-mini`).
-2. **Supabase (memory):** create a project at supabase.com → **SQL Editor** → run `supabase/schema.sql`. Then in Vercel add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API).
-3. Redeploy. `GET /api/milo` should return `{"configured": true, "memory": true}`.
+1. Vercel → your project → **Settings → Environment Variables** → add `OPENAI_API_KEY`. Optional: `OPENAI_MODEL` (defaults to `gpt-4o-mini`).
+2. Redeploy. `GET /api/milo?test=1` should return `{"configured": true, "openai": "working"}`.
 
-Never commit a real key. `.env` files are git-ignored; see `.env.example`.
+Never commit a real key. `.env` files are git-ignored; see `.env.example`. (Supabase is no longer used: there is no chat history to store.)
 
 ## Evals
 
-`node evals/run-evals.js` runs 20 checks: 17 conversations with Milo's built-in reply engine (each with 8 random seeds) and 3 checks of the server function with OpenAI mocked out. They cover crisis detection, no false alarms, listening before suggesting a friend, "yes", "no" and "I don't know", memory, mood matching and never-forceful wording. `evals/engine.js` is a word-for-word copy of the engine in `js/app.js`.
+`node evals/run-evals.js` runs 22 checks: 18 on Milo's built-in helper engine (each with 8 random seeds) and 4 on the server function with OpenAI mocked out. They cover crisis lines (plain, indirect, hidden, after an injection), no false alarms, "never acts like a chatbot", the right friend for the moment, using your detail, no broken sentences, no forceful or therapy wording, and rejecting a chatty AI answer. `evals/build-engine.js` copies the engine out of `js/app.js` first, so the evals always test the shipped code.
 
 ## Tech
 
-Plain HTML, CSS and JavaScript with no framework and no build step, plus Vercel serverless functions in `api/` that keep the OpenAI and Supabase keys on the server. Progress is saved in the browser's `localStorage`.
+Plain HTML, CSS and JavaScript with no framework and no build step, plus one Vercel serverless function in `api/` that keeps the OpenAI key on the server. Progress is saved in the browser's `localStorage`.
 
 ## Note
 
-Prototype set in 2026. Milo is an AI chat guide (like the chatbots people already use), not an agent that watches your phone: he only knows what you tell him. People, clans, stories, partners and numbers are illustrative. `docs/Socius_two-pager.pdf` is the earlier write-up for a 2040 design challenge.
+Prototype set in 2026. Milo is a message helper, not a chatbot and not an agent that watches your phone: he only sees the moment, friend and optional line you give him. People, clans, stories, partners and numbers are illustrative. `docs/Socius_two-pager.pdf` is the earlier write-up for a 2040 design challenge.
