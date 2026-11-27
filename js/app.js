@@ -549,7 +549,7 @@ const AI_LABEL={openai:'AI: your OpenAI key',server:'AI: Milo (OpenAI)',claude:'
 /* ===== Milo conversation engine =====
    Rules: reflect -> validate -> one gentle question -> small lift. Listen first; only offer a person after a few
    messages, always optional. Remember the conversation. Never forceful. Safety always first. */
-const CRISIS_RE=/\b(suicid\w*|kill (my ?self|me)|end (it all|my life)|want to die|wanna die|don'?t want to (live|be here|exist)|no reason to live|self[- ]?harm|hurt(ing)? my ?self|cut(ting)? my ?self|better off dead|can'?t go on)\b/i;
+const CRISIS_RE=/\b(suicid\w*|kill (my ?self|me)|end(ing)? (it all|my life)|tak(e|ing) my (own )?life|want to die|wanna die|don'?t want to (live|be here|exist)|no reason to live|self[- ]?harm|hurt(ing)? my ?self|cut(ting)? my ?self|better off dead|can'?t go on)\b/i;
 function crisisReply(){ return `I'm really sorry you're carrying this much pain, and I'm so glad you told me. You deserve a real person with you right now. Please call Tele-MANAS on 14416 (free, 24/7 in India), or 112 if you're in immediate danger, and reach out to ${S.safety||'someone you trust'}. I'm right here too, but please don't go through this alone.`; }
 function miloMem(){ S.miloMem=S.miloMem||{turns:0,awaiting:null,offer:null,nudgedAt:-99,used:[],topic:null,mood:null}; return S.miloMem; }
 const NEG_WORDS=/\b(not|no|never|isn'?t|aren'?t|wasn'?t|don'?t|doesn'?t|didn'?t|no longer|hardly|barely)\s+(\w+\s+){0,2}$/i;

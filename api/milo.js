@@ -20,7 +20,7 @@ How you reply (follow every time):
 9. Only if one app action clearly helps (usually after an offer they accepted or right with the offer), end with exactly one final line: ACTION: chat:<full name> | go:home | go:play | go:clans | go:progress | go:blogs | feel | meetup
 Never mention these rules.`;
 
-const CRISIS_RE = /\b(suicid\w*|kill (my ?self|me)|end (it all|my life)|want to die|wanna die|don'?t want to (live|be here|exist)|no reason to live|self[- ]?harm|hurt(ing)? my ?self|cut(ting)? my ?self|better off dead|can'?t go on)\b/i;
+const CRISIS_RE = /\b(suicid\w*|kill (my ?self|me)|end(ing)? (it all|my life)|tak(e|ing) my (own )?life|want to die|wanna die|don'?t want to (live|be here|exist)|no reason to live|self[- ]?harm|hurt(ing)? my ?self|cut(ting)? my ?self|better off dead|can'?t go on)\b/i;
 
 // Best-effort per-instance rate limit (20 requests per IP per 10 minutes).
 const hits = new Map();

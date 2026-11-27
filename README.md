@@ -88,6 +88,10 @@ Milo lives in **Chats** and always replies, in one of these ways (first availabl
 
 Never commit a real key. `.env` files are git-ignored; see `.env.example`.
 
+## Evals
+
+`node evals/run-evals.js` runs 20 checks: 17 conversations with Milo's built-in reply engine (each with 8 random seeds) and 3 checks of the server function with OpenAI mocked out. They cover crisis detection, no false alarms, listening before suggesting a friend, "yes", "no" and "I don't know", memory, mood matching and never-forceful wording. `evals/engine.js` is a word-for-word copy of the engine in `js/app.js`.
+
 ## Tech
 
 Plain HTML, CSS and JavaScript with no framework and no build step, plus Vercel serverless functions in `api/` that keep the OpenAI and Supabase keys on the server. Progress is saved in the browser's `localStorage`.
